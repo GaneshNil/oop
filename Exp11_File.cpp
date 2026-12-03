@@ -9,16 +9,16 @@ public:
     void write()
     {
         string data;
-        ofstream fout("information.txt");
-        if (!fout)
+        ofstream file("information.txt");
+        if (!file)
         {
             cout << "File not opened" << endl;
             return;
         }
         cout << "Enter information: ";
         getline(cin, data);
-        fout << data << endl;
-        fout.close();
+        file <<data << endl;
+        file.close();
     }
     void read()
     {

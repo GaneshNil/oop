@@ -42,24 +42,58 @@ public:
         cout << name << "\t" << price << "\t" << quantity << "\t" << total() << endl;
     }
 };
+
 int main()
 {
-    Product p1("Mouse", 500), p2("Notebook", 100, 2), p3;
-    if (!p3.getdata())
+    int n;
+
+    cout<<"Enter number of products: ";
+    cin>>n;
+
+    if(!cin || n<=0)
     {
-        cout << "Invalid product\n";
+        cout<<"Invalid number of products!"<<endl;
         return 1;
     }
-    double total = p1.total() + p2.total() + p3.total();
-    // Example discount policy: 10% for orders of Rs. 1000 or more.
+
+    Product *products = new Product[n];
+
+    double total = 0;
     double discount = 0;
-    if (total >= 1000)
+
+    for(int i=0; i<n; i++)
+    {
+        cout<<"\nEnter Product "<<i+1<<endl;
+
+        if(!products[i].getdata())
+        {
+            cout<<"Invalid product!"<<endl;
+            delete[] products;
+            return 1;
+        }
+
+        total += products[i].total();
+    }
+
+    if(total >= 1000)
+    {
         discount = total * 0.10;
-    cout << fixed << setprecision(2) << "\nProduct\tPrice\tQty\tAmount\n";
-    p1.display();
-    p2.display();
-    p3.display();
-    cout << "Subtotal: " << total << "\nDiscount: " << discount
-    << "\nAmount payable: " << total-discount << endl;
+    }
+
+    cout<<fixed<<setprecision(2);
+
+    cout<<"\nProduct\tPrice\tQty\tAmount"<<endl;
+
+    for(int i=0; i<n; i++)
+    {
+        products[i].display();
+    }
+
+    cout<<"Subtotal: "<<total<<endl;
+    cout<<"Discount: "<<discount<<endl;
+    cout<<"Amount payable: "<<total-discount<<endl;
+
+    delete[] products;
+
     return 0;
 }
